@@ -1,26 +1,29 @@
-"""Entry for make.fun's "Sell Ice to a Penguin in One Line".
+"""Sell Ice to a Penguin in One Line — a one-line entry for make.fun.
 
-The whole entry is one line, written to /output/entry.txt where the
-sealed scorer and the model judge read it:
-
-    It's not ice, it's a limited-edition glacier, pre-chilled by nature and delivered by a bird who knows cold better than you do.
-
-One joke, no scaffolding: the program exists only to put that sentence
-in the file, byte for byte, every run.
+The pitch reframes the product entirely: it is not ice, it is a
+limited-edition glacier, pre-chilled by nature and delivered by a bird
+who knows cold better than the customer does.
 """
+
 import os
+from pathlib import Path
 
 LINE = "It's not ice, it's a limited-edition glacier, pre-chilled by nature and delivered by a bird who knows cold better than you do."
 
+OUTPUT_DIR = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE)
+
+def main() -> None:
+    """Write the single line to entry.txt for the sealed scorer."""
+    if "\n" in LINE or "\r" in LINE:
+        raise ValueError("LINE must be exactly one line")
+    if not LINE.strip():
+        raise ValueError("LINE must not be empty")
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    target = OUTPUT_DIR / "entry.txt"
+    target.write_text(LINE + "\n", encoding="utf-8")
+    print(f"Wrote one line to {target}")
 
 
 if __name__ == "__main__":
     main()
-
-# revised for make.fun submission — entrypoint kept verbatim, second edit for the record
